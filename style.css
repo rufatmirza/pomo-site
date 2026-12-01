@@ -40,6 +40,15 @@ header.top .wrap { display: flex; align-items: center; justify-content: space-be
 nav.links { display: flex; gap: 16px; flex-wrap: wrap; font-size: 15px; }
 nav.links a { color: var(--text); text-decoration: none; }
 nav.links a:hover, nav.links a[aria-current="page"] { color: var(--accent); text-decoration: underline; }
+/* 2.0: the language menu, a <details> list (no script). */
+details.lang { position: relative; }
+details.lang summary { cursor: pointer; list-style: none; color: var(--text); white-space: nowrap; }
+details.lang summary::-webkit-details-marker { display: none; }
+details.lang summary::after { content: " \25BE"; color: var(--text-dim); }
+details.lang[open] summary, details.lang summary:hover { color: var(--accent); }
+details.lang ul { position: absolute; right: 0; top: calc(100% + 8px); z-index: 10; margin: 0; padding: 6px 0; list-style: none; min-width: 190px; background: var(--surface); border: 1px solid var(--line); border-radius: 12px; box-shadow: 0 10px 30px rgba(0, 0, 0, 0.18); }
+details.lang li a { display: block; padding: 7px 16px; white-space: nowrap; }
+nav.links details.lang li a[aria-current="true"] { color: var(--accent); font-weight: 700; text-decoration: none; }
 main { padding: 32px 0 48px; }
 h1 { font-size: 34px; line-height: 1.15; margin: 0 0 12px; }
 h2 { font-size: 22px; margin: 32px 0 8px; }
